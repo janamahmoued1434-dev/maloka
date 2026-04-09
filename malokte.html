@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For My Bestie 💖</title>
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI';
+    overflow:hidden;
+    color:white;
+    text-align:center;
+    background:black;
+}
+
+/* خلفية Gradient */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(270deg,#ff4e78,#ff7eb3,#ffb199);
+    background-size:800% 800%;
+    animation:bgMove 12s infinite;
+    z-index:-3;
+}
+
+@keyframes bgMove{
+    0%{background-position:0%}
+    50%{background-position:100%}
+    100%{background-position:0%}
+}
+
+/* خلفية قلوب عائمة */
+.bg-heart{
+    position:fixed;
+    bottom:-50px;
+    animation:floatUp linear forwards;
+    z-index:-2;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* لمعات sparkle */
+.sparkle{
+    position:fixed;
+    animation:spark 1.5s linear forwards;
+}
+@keyframes spark{
+    0%{opacity:1;transform:scale(0.5);}
+    100%{opacity:0;transform:scale(1.5);}
+}
+
+/* صفحات */
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.hidden{display:none;}
+
+/* القلب */
+.heart-container{
+    width:220px;
+    height:220px;
+    cursor:pointer;
+    position:relative;
+}
+
+.heart-path{
+    fill:none;
+    stroke:#ff2e63;
+    stroke-width:8;
+    stroke-dasharray:1500;
+    stroke-dashoffset:1500;
+    animation:draw 2s forwards;
+}
+
+.heart-filled{
+    fill:#ff2e63;
+    filter:drop-shadow(0 0 20px #ff2e63);
+}
+
+@keyframes draw{
+    to{stroke-dashoffset:0;}
+}
+
+/* نص داخل القلب نيون */
+.heart-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-weight:bold;
+    font-size:20px;
+    text-shadow: 0 0 5px #fff, 0 0 10px #ff4e78, 0 0 20px #ff2e63;
+}
+
+/* ripple */
+.ripple{
+    position:fixed;
+    width:20px;
+    height:20px;
+    background:rgba(255,0,100,0.5);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    animation:rippleAnim .6s;
+}
+@keyframes rippleAnim{
+    to{width:200px;height:200px;opacity:0;}
+}
+
+/* قلوب صغيرة */
+.mini-heart{
+    position:fixed;
+    animation:flyUp 2s forwards;
+}
+@keyframes flyUp{
+    to{transform:translateY(-200px);opacity:0;}
+}
+
+/* صور تظهر عند الضغط */
+.popup-img{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0.5);
+    width:500px;
+    height:500px;
+    padding:10px;
+    border-radius:20px;
+    animation:showImg .5s forwards;
+    z-index:10;
+}
+@keyframes showImg{
+    to{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* زر */
+button{
+    padding:10px 25px;
+    border:none;
+    border-radius:20px;
+    background:#ff4e78;
+    color:white;
+    margin-top:20px;
+    cursor:pointer;
+}
+
+/* كلمات "بعشقك" متساقطة */
+.falling-word{
+    position:fixed;
+    font-weight:bold;
+    color:#ff4e78;
+    font-size:20px;
+    animation:fallWord 3s linear forwards;
+}
+@keyframes fallWord{
+    to{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Notice صغير على جنب */
+.notice{
+    position:fixed;
+    right:20px;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(255,78,120,0.9);
+    padding:10px 15px;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:bold;
+    color:white;
+    text-align:center;
+    box-shadow:0 0 15px #ff4e78;
+    z-index:20;
+    transition:0.3s;
+}
+.notice:hover{
+    transform:translateY(-50%) scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- login -->
+<div id="login" class="page">
+<h2>ادخلي كلمة السر يبطوطتي😍❤️</h2>
+<input type="password" id="pass">
+<button onclick="check()">دخول</button>
+</div>
+
+<!-- count -->
+<div id="count" class="page hidden">
+<h2>استني المفاجأة 😘⏳</h2>
+<h1 id="timer"></h1>
+</div>
+
+<!-- main -->
+<div id="main" class="page hidden">
+<h1 style="text-shadow: 0 0 5px #fff,0 0 10px #ff4e78,0 0 20px #ff2e63;"> Happy birthday to the most beautiful and precious person in my life 💖</h1>
+
+<div class="heart-container" onclick="heartClick(event)">
+<svg viewBox="0 0 512 512">
+<path id="heartPath" class="heart-path"
+d="M471.7 73.3c-54.5-46.4-136-38.3-186.7 13.7L256 115.6l-29-28.6C176.3 35 94.8 26.9 40.3 73.3-22.2 126.6-10.6 223.4 43 276.8l193.5 199.8c10.6 10.9 27.8 10.9 38.4 0L469 276.8c53.6-53.4 65.2-150.2 2.7-203.5z"/>
+</svg>
+<div class="heart-text"> You are the soul of my heart♥️♥️</div>
+</div>
+
+<button onclick="showMsg()">كمّلي يملوكتيي💌</button>
+
+<!-- Notice -->
+<div class="notice" onclick="alert('click on the heart to see the surprise😉♥️')">
+NOTICE
+</div>
+
+</div>
+
+<!-- msg -->
+<div id="msgPage" class="page hidden">
+<h2 id="text"></h2>
+</div>
+
+<script>
+/* باسورد */
+function check(){
+if(pass.value==="patota"){
+login.classList.add("hidden");
+count.classList.remove("hidden");
+startTimer();
+}else alert("غلط فكري اكتر يبطوطتي❤️😉");
+}
+
+/* عد تنازلي */
+let t=5;
+function startTimer(){
+let i=setInterval(()=>{
+timer.innerHTML=t;
+t--;
+if(t<0){
+clearInterval(i);
+count.classList.add("hidden");
+main.classList.remove("hidden");
+setTimeout(()=>heartPath.classList.add("heart-filled"),2000);
+}
+},1000);
+}
+
+/* صور عند الضغط */
+let images=[
+"imag1.jpeg",
+"imag2.jpeg",
+"imag3.jpeg",
+"imag4.jpeg",
+"imag5.jpeg"
+];
+let imgIndex=0;
+function showImage(){
+let img=document.createElement("img");
+img.src=images[imgIndex];
+img.className="popup-img";
+document.body.appendChild(img);
+setTimeout(()=>img.remove(),2000);
+imgIndex++;
+if(imgIndex>=images.length) imgIndex=0;
+}
+
+/* قلب */
+function heartClick(e){
+explodeHearts();
+showImage();
+let r=document.createElement("div");
+r.className="ripple";
+r.style.left=e.clientX+"px";
+r.style.top=e.clientY+"px";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),600);
+}
+
+/* قلوب صغيرة */
+function explodeHearts(){
+for(let i=0;i<15;i++){
+let h=document.createElement("div");
+h.className="mini-heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.top="60%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+}
+
+/* رسالة */
+let msg=" ❤️❤️ملوكتي الجميله اغلي حد في حياتي بحبكككك اوي كل سنه ونتي طيبه يا جميله وعقبال مليون سنه ونتي معايا ينور عيني يارب كل السنين اللي جايه اشوفك فرحانه وسعيده ومحققه كل اللي نفسك في بحبك اوي ومعنديش ولا اغلي ولا اهم منك في الدنيا كلها وحشتيني اوي ينور عيني ان شاء الله قريب هتبقي معيا ونخربها سواا ilove you my bestie 💖💖";
+let i=0;
+function showMsg(){
+main.classList.add("hidden");
+msgPage.classList.remove("hidden");
+type();
+fallWords();
+}
+function type(){
+if(i<msg.length){
+text.innerHTML+=msg[i];
+i++;
+setTimeout(type,40);
+}
+}
+
+/* كلمات "بعشقك" متساقطة */
+function fallWords(){
+setInterval(()=>{
+let w=document.createElement("div");
+w.className="falling-word";
+w.innerHTML="بعشقك";
+w.style.left=Math.random()*100+"vw";
+w.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(w);
+setTimeout(()=>w.remove(),3000);
+},200);
+}
+
+/* قلوب خلفية */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="bg-heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*25)+"px";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},300);
+
+/* ✨ Glitter */
+setInterval(()=>{
+for(let i=0;i<4;i++){
+let s=document.createElement("div");
+s.className="sparkle";
+s.innerHTML="✨";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.fontSize=(10+Math.random()*25)+"px";
+s.style.animationDuration=(1+Math.random()*1.5)+"s";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1500);
+}
+},120);
+</script>
+
+</body>
+</html>
